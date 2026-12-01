@@ -1,6 +1,7 @@
 /**
- * Simple in-memory rate limiter.
- * For production with multiple instances, use @upstash/ratelimit with Redis.
+ * Simple in-memory rate limiter, used where the Cloudflare BOOKING_RATE_LIMITER
+ * binding is missing (local development). On Cloudflare the binding is shared
+ * by every Worker copy (src/app/api/booking/route.ts).
  */
 
 interface RateLimitEntry {
