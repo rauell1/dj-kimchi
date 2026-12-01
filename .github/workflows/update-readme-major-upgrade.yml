@@ -1,12 +1,9 @@
 name: Update README On Major Upgrade
 
+# Manual only (Actions tab, Run workflow). On every push it committed to the
+# protected main branch, which fails, and each bot commit would also start an
+# extra Cloudflare deploy.
 on:
-  push:
-    branches:
-      - main
-      - master
-    paths:
-      - package.json
   workflow_dispatch:
 
 permissions:
@@ -24,7 +21,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Update README metadata
         run: node scripts/update-readme-major.mjs
