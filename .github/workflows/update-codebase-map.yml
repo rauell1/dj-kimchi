@@ -1,27 +1,9 @@
 name: Update Codebase Architecture Map
 
+# Manual only (Actions tab, Run workflow). On every push it committed to the
+# protected main branch, which fails, and each bot commit would also start an
+# extra Cloudflare deploy.
 on:
-  push:
-    branches:
-      - main
-      - master
-    paths:
-      # Trigger when actual source changes (not just map updates)
-      - "src/**"
-      - "prisma/**"
-      - "package.json"
-      - "scripts/**"
-      - "next.config.ts"
-      - "tailwind.config.ts"
-      - "tsconfig.json"
-  pull_request:
-    branches:
-      - main
-      - master
-    paths:
-      - "src/**"
-      - "prisma/**"
-      - "package.json"
   workflow_dispatch:
     inputs:
       force:
@@ -46,7 +28,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Generate architecture map
         run: |
