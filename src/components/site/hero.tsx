@@ -19,7 +19,7 @@ export function HeroSection() {
       <motion.div className="absolute inset-0" style={{ y: bgY }}>
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110"
-          style={{ backgroundImage: "url('/images/hero-bg.png')" }}
+          style={{ backgroundImage: "url('/images/hero-bg.webp')" }}
         />
         {/* Overlays */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-background" />
@@ -38,11 +38,9 @@ export function HeroSection() {
         className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4"
       >
         {/* Equalizer animation */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-6"
+        <div
+          style={{ animationDelay: "0.07s" }}
+          className="hero-enter mb-6"
         >
           <div className="flex items-end gap-1 h-10">
             {[...Array(7)].map((_, i) => (
@@ -52,53 +50,43 @@ export function HeroSection() {
               />
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Tagline */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-xs sm:text-sm font-bold tracking-[0.15em] sm:tracking-[0.3em] text-kenya-red uppercase mb-3"
+        <p
+          style={{ animationDelay: "0.1s" }}
+          className="hero-enter text-xs sm:text-sm font-bold tracking-[0.15em] sm:tracking-[0.3em] text-kenya-red uppercase mb-3"
         >
           Nairobi&apos;s Hottest DJ
-        </motion.p>
+        </p>
 
         {/* Title */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-4xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter mb-4 break-words max-w-full"
+        <h1
+          style={{ animationDelay: "0.13s" }}
+          className="hero-enter text-4xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter mb-4 break-words max-w-full"
         >
           <span className="gradient-text">DJ KIMCHI</span>
-        </motion.h1>
+        </h1>
 
         {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-xs sm:text-lg md:text-2xl text-foreground/70 font-light tracking-wider sm:tracking-widest uppercase mb-2 break-words max-w-full"
+        <p
+          style={{ animationDelay: "0.2s" }}
+          className="hero-enter text-xs sm:text-lg md:text-2xl text-foreground/70 font-light tracking-wider sm:tracking-widest uppercase mb-2 break-words max-w-full"
         >
           Afrobeats | Amapiano | Gengetone | Club Bangers
-        </motion.p>
+        </p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="text-xs sm:text-base text-kenya-green/70 font-medium tracking-wider mb-10 break-words max-w-full"
+        <p
+          style={{ animationDelay: "0.23s" }}
+          className="hero-enter text-xs sm:text-base text-kenya-green/70 font-medium tracking-wider mb-10 break-words max-w-full"
         >
           The East African Sound | Straight Out of Nairobi
-        </motion.p>
+        </p>
 
         {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4"
+        <div
+          style={{ animationDelay: "0.27s" }}
+          className="hero-enter flex flex-col sm:flex-row gap-4"
         >
           <a
             href="/music"
@@ -114,14 +102,12 @@ export function HeroSection() {
             <Calendar className="w-5 h-5" />
             Book DJ Kimchi
           </a>
-        </motion.div>
+        </div>
 
         {/* Social row */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="flex items-center gap-4 mt-10"
+        <div
+          style={{ animationDelay: "0.4s" }}
+          className="hero-enter flex items-center gap-4 mt-10"
         >
           {SOCIAL_LINKS.map((s) => (
             <a
@@ -135,7 +121,7 @@ export function HeroSection() {
               <s.icon className="w-5 h-5" />
             </a>
           ))}
-        </motion.div>
+        </div>
       </motion.div>
 
       {/* Scroll indicator */}
