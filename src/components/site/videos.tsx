@@ -2,7 +2,8 @@
 
 import { useCallback } from "react";
 import { motion } from "framer-motion";
-import { Youtube, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { Youtube } from "@/components/icons/brand-icons";
 import { useInView } from "@/hooks/use-in-view";
 import { useAudioStore } from "@/stores/audio-store";
 import { FEATURED_VIDEO, MORE_VIDEOS } from "@/lib/site-data";

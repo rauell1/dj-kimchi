@@ -1,10 +1,10 @@
+import { Headphones, type LucideIcon } from "lucide-react";
 import {
+  Facebook,
   Instagram,
   Youtube,
-  Facebook,
-  Headphones,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons/brand-icons";
 
 /* ------------------------------------------------------------------ */
 /*  TYPES                                                              */
@@ -47,7 +47,7 @@ export interface Video {
 }
 
 export interface SocialLink {
-  icon: LucideIcon;
+  icon: IconComponent;
   label: string;
   href: string;
   color: string;

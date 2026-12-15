@@ -1,10 +1,12 @@
 generator client {
   provider = "prisma-client-js"
+  // The smaller query compiler keeps the Cloudflare Worker bundle within
+  // the free plan's size limit; the booking store is light, so speed is moot.
+  compilerBuild = "small"
 }
 
 datasource db {
   provider = "sqlite"
-  url      = "file:../db/custom.db"
 }
 
 model Booking {

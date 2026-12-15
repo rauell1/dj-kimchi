@@ -44,7 +44,7 @@ const bookingSchema = z.object({
     .max(200, "Email must be under 200 characters")
     .toLowerCase(),
   eventType: z.enum(EVENT_TYPES, {
-    errorMap: () => ({ message: "Please select a valid event type" }),
+    error: "Please select a valid event type",
   }),
   date: z
     .string()

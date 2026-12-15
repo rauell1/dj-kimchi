@@ -1,5 +1,6 @@
 import path from "node:path";
 import { PrismaClient } from "@prisma/client";
+import { PrismaLibSql } from "@prisma/adapter-libsql";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
@@ -15,7 +16,8 @@ const enableDb = isDbConfigured || process.env.NODE_ENV !== "production";
 const prisma = enableDb
   ? globalForPrisma.prisma ??
     new PrismaClient({
-      datasourceUrl: dbUrl,
+      // Prisma 7 connects through a driver adapter instead of datasourceUrl.
+      adapter: new PrismaLibSql({ url: dbUrl }),
       log: process.env.NODE_ENV === "development" ? ["query"] : ["error"],
     })
   : null;
