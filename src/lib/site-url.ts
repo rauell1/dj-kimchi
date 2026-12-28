@@ -13,3 +13,11 @@ function validateSiteUrl(raw: string | undefined): string {
 }
 
 export const BASE_URL = validateSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+
+/** Share card for links on social media and in search: a 1280x853 live performance photo. */
+export const SHARE_IMAGE = {
+  url: "/images/dj-live-performance.jpeg",
+  width: 1280,
+  height: 853,
+  alt: "DJ Kimchi performing live in Nairobi",
+};

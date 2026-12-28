@@ -8,7 +8,7 @@ import { Footer } from "@/components/site/footer";
 import { GlobalPlayer } from "@/components/site/global-player";
 import { PagePadding } from "@/components/site/page-padding";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
-import { BASE_URL } from "@/lib/site-url";
+import { BASE_URL, SHARE_IMAGE } from "@/lib/site-url";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -57,7 +57,7 @@ const jsonLd = {
       url: BASE_URL,
       name: "DJ Kimchi",
       description:
-        "Official website of DJ Kimchi — Nairobi's premier DJ for Afrobeats, Amapiano, Gengetone, and Dancehall events.",
+        "Official website of DJ Kimchi, Nairobi's premier DJ for Afrobeats, Amapiano, Gengetone, and Dancehall events.",
       publisher: { "@id": `${BASE_URL}/#person` },
       potentialAction: {
         "@type": "SearchAction",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: "DJ Kimchi | Afrobeats, Amapiano, Gengetone | Nairobi's Hottest DJ",
   description:
-    "DJ Kimchi - The baddest DJ from East and Central Africa. Specializing in Afrobeats, Amapiano, Gengetone, Dancehall, and Club Bangers. Book DJ Kimchi for your next event in Nairobi, Kenya.",
+    "DJ Kimchi: the baddest DJ from East and Central Africa. Specializing in Afrobeats, Amapiano, Gengetone, Dancehall, and Club Bangers. Book DJ Kimchi for your next event in Nairobi, Kenya.",
   keywords: [
     "DJ Kimchi",
     "DJ in Nairobi",
@@ -110,9 +110,10 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "DJ Kimchi | Nairobi's Premier DJ",
     description:
-      "Experience the electrifying sound of DJ Kimchi - Afrobeats, Amapiano, Dancehall & Club Anthems. The baddest DJ from East and Central Africa.",
+      "Experience the electrifying sound of DJ Kimchi: Afrobeats, Amapiano, Dancehall & Club Anthems. The baddest DJ from East and Central Africa.",
     type: "website",
     url: BASE_URL,
     siteName: "DJ Kimchi",
@@ -120,6 +121,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: [SHARE_IMAGE.url],
     title: "DJ Kimchi | Nairobi's Premier DJ",
     description:
       "Afrobeats, Amapiano, Dancehall & Club Anthems. Book DJ Kimchi for your next event.",
